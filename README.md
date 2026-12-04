@@ -9,6 +9,8 @@ An unofficial fork of [`pingdotgg/t3code`](https://github.com/pingdotgg/t3code) 
 >
 > Per [TRADEMARK.md](./TRADEMARK.md), the MIT license grants rights **only to the source code** and does not grant rights to T3 Tools, Inc.'s trademarks, wordmarks, logos, or application icons (`T3 Code`, `T3 Connect`, `T3 Tools`). Unmodified upstream icon assets under `assets/` and internal upstream branding strings remain untouched from the `v0.1.13` baseline to keep the upstream diff minimal; replace those assets and branding strings before distributing any branded public binaries, installers, packages, or websites.
 
+![LiveFlow Studio — Interactive multi-agent flow canvas](./docs/images/live-flow/flow-canvas.png)
+
 ---
 
 ## What's New in This Fork: Live Flow
@@ -32,6 +34,28 @@ Live Flow adds a dedicated right-panel workspace tab and toolbar button (`Live F
 - **Right-Panel Persistence & Localization**:
   - Persists open/closed Live Flow tabs alongside Files, Preview, Terminal, Diff, and Pull Requests (`rightPanelStore.ts`, `closedViewStore.ts`, `reopenClosedView.ts` consumers).
   - Localizes all 164 Live Flow UI strings across all 10 supported translation catalogs (`en`, `de`, `es`, `fr`, `ja`, `ko`, `pt-BR`, `ru`, `sv`, `zh`).
+
+---
+
+## Screenshots
+
+### Slide-Over Agent Inspector & Expandable Tool/Skill Telemetry
+
+Click any agent card to inspect its current run state, detected skills (`Skills used`), category-filtered tool calls, and expandable request/response previews without leaving the graph:
+
+![LiveFlow Studio — Slide-over drawer with Tools and Skills telemetry](./docs/images/live-flow/inspector-tools.png)
+
+### Latest-Run Active vs. Inactive Subagent Tracking
+
+Distinguishes subagents running in the active prompt turn (`Active in run`) from completed workers in earlier turns (`Earlier run` / `Inactive`, rendered muted with dashed connectors and toggleable via `Hide inactive`):
+
+![LiveFlow Studio — Active in run vs. Inactive earlier-run tracking](./docs/images/live-flow/active-inactive.png)
+
+### Horizontal Timeline Swimlanes
+
+Switch between **Flow** and **Timeline** to inspect parallel execution windows and per-agent elapsed durations at a glance:
+
+![LiveFlow Studio — Horizontal timeline swimlanes](./docs/images/live-flow/timeline-swimlanes.png)
 
 ---
 

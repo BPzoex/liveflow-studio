@@ -1,121 +1,134 @@
-<p align="center">
-  <a href="https://t3.codes">
-    <img src="./assets/prod/t3-black-web-icon-192x192.png" width="80" height="80" alt="T3 Code logo" />
-  </a>
-</p>
+# LiveFlow Studio
 
-<h1 align="center">T3 Code</h1>
+An unofficial fork of [`pingdotgg/t3code`](https://github.com/pingdotgg/t3code) (derived from upstream `v0.1.13`, commit `bc0f04da`) adding a real-time **Live Flow** multi-agent orchestration view to inspect active workflows, subagent hierarchies, swimlane timelines, tool calls, and skill usage from the right-hand panel.
 
-<p align="center">The open-source control plane for coding agents.</p>
+> [!IMPORTANT]
+> **Unofficial Fork & Trademark Notice**
+>
+> **LiveFlow Studio** is an independent, unofficial fork of the MIT-licensed [`pingdotgg/t3code`](https://github.com/pingdotgg/t3code) source tree and is **not affiliated with, endorsed by, sponsored by, or maintained by T3 Tools, Inc.**
+>
+> Per [TRADEMARK.md](./TRADEMARK.md), the MIT license grants rights **only to the source code** and does not grant rights to T3 Tools, Inc.'s trademarks, wordmarks, logos, or application icons (`T3 Code`, `T3 Connect`, `T3 Tools`). Unmodified upstream icon assets under `assets/` and internal upstream branding strings remain untouched from the `v0.1.13` baseline to keep the upstream diff minimal; replace those assets and branding strings before distributing any branded public binaries, installers, packages, or websites.
 
-<p align="center">
-  <a href="https://t3.codes/download"><strong>Download</strong></a> ·
-  <a href="https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824">iOS</a> ·
-  <a href="https://play.google.com/store/apps/details?id=com.t3tools.t3code">Android</a> ·
-  <a href="https://app.t3.codes">Web</a> ·
-  <a href="./docs/README.md">Docs</a> ·
-  <a href="https://discord.gg/jn4EGJjrvv">Discord</a>
-</p>
+---
 
-<p align="center">
-  <a href="https://t3.codes">
-    <img src="./.github/readme/hero.webp" width="100%" alt="T3 Code on desktop with a finished Claude thread, next to the phone app asking to approve a command from Codex" />
-  </a>
-</p>
+## What's New in This Fork: Live Flow
 
-T3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone.
+Live Flow adds a dedicated right-panel workspace tab and toolbar button (`Live Flow`) to observe multi-agent orchestration runs as they execute:
 
-It works with Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent. If an agent is set up on your computer, T3 Code can control it.
+- **Interactive Agent Flow Canvas** (`LiveFlowCanvas.tsx`):
+  - Renders the orchestrator root and delegated subagent tree connected by rounded SVG trunk/branch connectors and state-colored directional markers.
+  - Displays per-agent provider, model, and reasoning-effort metadata alongside live status pills (`Running`, `Waiting`, `Needs you`, `Done`, `Failed`).
+  - Supports cursor-centered zoom and drag-panning with a compact control pill (`Fit`, `-`, `100%`, `+`) plus automatic multi-row worker grid wrapping.
+- **Latest-Run Active vs. Inactive Tracking** (`liveFlowModel.ts`, `LiveFlowPanel.tsx`):
+  - Tracks which subagents belong to the active turn/run (`Active in run`) versus earlier turns in the same thread (`Earlier run` / `Inactive`, rendered with muted cards and dashed connectors).
+  - Includes a dedicated header `Hide inactive` / `Show inactive` toggle button (`EyeOff` / `Eye`) and splits active-run vs. historical model usage summaries.
+- **Horizontal Timeline Swimlanes** (`LiveFlowTimeline.tsx`):
+  - Visualizes orchestrator and worker execution windows along a shared time ruler with live elapsed counters and overlap inspection.
+- **Slide-Over Agent Inspector & Tools Telemetry** (`LiveFlowPanel.tsx`, `LiveFlowToolsView.tsx`):
+  - Clicking any agent card opens an inspector drawer showing prompt/result summaries, outbound delegation and inbound result transfers, detected skills (`Skills used`), and expandable tool/command/MCP/file/search call rows with category filters.
+  - Provides one-click `Open Thread` navigation into any subagent or root thread.
+- **Offline Demo Preview**:
+  - Includes a 4-phase animated `Demo` toggle (`Orchestrator` delegating to parallel workers and progressing `Running` → `Done`) to explore the UI without active agent sessions.
+- **Right-Panel Persistence & Localization**:
+  - Persists open/closed Live Flow tabs alongside Files, Preview, Terminal, Diff, and Pull Requests (`rightPanelStore.ts`, `closedViewStore.ts`, `reopenClosedView.ts` consumers).
+  - Localizes all 164 Live Flow UI strings across all 10 supported translation catalogs (`en`, `de`, `es`, `fr`, `ja`, `ko`, `pt-BR`, `ru`, `sv`, `zh`).
 
-## What you get
+---
 
-- **Your subscriptions.** T3 Code does not resell tokens. It drives the agents you are already signed in to.
-- **Every agent in one place.** Change models in the middle of a thread. Let Claude hand a task to Codex.
-- **Desktop, web, and phone.** One server, and every client shows the same threads. There are apps for iOS and Android.
-- **Remote ready.** Run agents on any machine. Connect over your local network, Tailscale, or [T3 Connect](./docs/user/remote-access.md).
-- **Git built in.** Each thread can work in its own worktree. Review the diff, then commit, push, and open a pull request with one button.
-- **Fast.** Performance is a feature here. We measure it, and we treat a dropped frame as a bug.
-- **Open.** Source code is MIT licensed. If you don't like something, fork it under your own branding (see [Trademarks and forks](#trademarks-and-forks)).
+## Fork Changes Overview
 
-## Install
+| Area                    | Files                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Purpose                                                                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Live Flow core & views  | [`apps/web/src/components/liveFlow/`](./apps/web/src/components/liveFlow)                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Flow graph projection, canvas, swimlane timeline, tools/skills telemetry, inspector, unit/SSR/browser tests |
+| Right panel integration | [`rightPanelStore.ts`](./apps/web/src/rightPanelStore.ts), [`closedViewStore.ts`](./apps/web/src/closedViewStore.ts), [`RightPanelTabs.tsx`](./apps/web/src/components/RightPanelTabs.tsx), [`PanelLayoutControls.tsx`](./apps/web/src/components/chat/PanelLayoutControls.tsx), [`RightPanelSurfaceContent.tsx`](./apps/web/src/components/chat/RightPanelSurfaceContent.tsx), [`useRightPanelActions.ts`](./apps/web/src/components/chat/useRightPanelActions.ts), [`ChatView.tsx`](./apps/web/src/components/ChatView.tsx) | First-class `"live-flow"` surface kind, toolbar toggle, tab lifecycle, keyboard/restore handling            |
+| Theme tokens            | [`apps/web/src/index.css`](./apps/web/src/index.css)                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | `--live-flow-inactive-bg` and `--live-flow-inactive-fg` semantic styling tokens                             |
+| Localization            | [`apps/web/src/i18n/translations/*.json`](./apps/web/src/i18n/translations)                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 164 Live Flow translation entries added across all 10 locales                                               |
 
-### Desktop app
+---
 
-[Download T3 Code](https://t3.codes/download) for macOS, Windows, or Linux. You can also use a package manager:
+## Development & Verification
 
-| Platform       | Command                                                              |
-| -------------- | -------------------------------------------------------------------- |
-| macOS          | `brew install --cask t3-code`                                        |
-| Windows        | `winget install T3Tools.T3Code` or `scoop install extras/t3code`     |
-| Arch Linux     | `yay -S t3code-bin`                                                  |
-| Nix            | `nix profile add github:NixOS/nixpkgs/nixos-unstable#t3code`         |
-| Debian, Ubuntu | `.deb` from [Releases](https://github.com/pingdotgg/t3code/releases) |
+### Prerequisites
 
-### Command line
+- **Node.js** `26.x` (see `engines.node` in [`package.json`](./package.json))
+- **pnpm** `12.x` (`pnpm@12.14.0` via Corepack) and **Vite+** (`vp` in `node_modules/.bin/`)
 
-This installs the `t3` command. Run `t3` to start the server and open the web app.
+### Common Commands
 
 ```bash
-curl -fsSL https://t3.codes/install.sh | sh
+# Install workspace dependencies
+vp install
+
+# Start local development server + web UI
+vp dev
+
+# Run formatting, lint, unused-code, and i18n checks
+vp fmt --check
+vp lint --report-unused-disable-directives
+vp run knip:check
+vp run i18n:check
+
+# Build desktop + CLI server bundles (apps/desktop & apps/server)
+vp run build:desktop
 ```
 
-On Windows, in PowerShell:
+### Web & Live Flow Test Commands
 
-```powershell
-irm https://t3.codes/install.ps1 | iex
+From `apps/web`:
+
+```bash
+# Typecheck web app routes & React code
+../../node_modules/.bin/effect-tsgo tsrs --noEmit
+
+# Unit, SSR, and React Compiler coverage tests
+../../node_modules/.bin/vp test run \
+  src/closedViewStore.test.ts \
+  src/reopenClosedView.test.ts \
+  src/rightPanelStore.test.ts \
+  src/components/RightPanelTabs.test.tsx \
+  src/components/ChatView.logic.test.ts \
+  src/components/liveFlow/liveFlowModel.test.ts \
+  src/components/liveFlow/LiveFlowPanel.test.tsx \
+  src/reactCompilerCoverage.test.ts
+
+# Playwright headless Chromium browser tests
+../../node_modules/.bin/vp test run --project browser \
+  src/components/RightPanelTabs.browser.test.tsx \
+  src/components/RightPanelSheet.browser.test.tsx \
+  src/hooks/useRightPanelSurfaceClose.browser.test.tsx \
+  src/components/liveFlow/LiveFlowPanel.browser.test.tsx
 ```
 
-To try it once without an install, run `npx t3@latest`.
+---
 
-### Phone
+## Syncing with Upstream Updates
 
-Get the app from the [App Store](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=com.t3tools.t3code). Then follow [remote access](./docs/user/remote-access.md) to connect it to your computer.
+This repository is structured as a GitHub fork with two branches so upstream updates remain easy to pull in:
 
-### Sign in to an agent
+- `live-flow` (default branch): carries the Live Flow feature commits on top of upstream [`pingdotgg/t3code`](https://github.com/pingdotgg/t3code).
+- `main`: tracks upstream `pingdotgg/t3code/main`.
 
-T3 Code needs one agent that is installed and signed in. For example, install [Claude Code](https://claude.com/product/claude-code) and run `claude auth login`, or install [Codex CLI](https://developers.openai.com/codex/cli) and run `codex login`.
+To update your local clone when upstream ships new commits:
 
-[Provider setup](./docs/user/install.md#providers) has the steps for each agent. [Install T3 Code](./docs/user/install.md) covers nightly builds, AppImage, WSL, and NixOS.
+```bash
+# 1. Sync your fork's main branch with GitHub's "Sync fork" button or locally:
+git fetch upstream
+git checkout main
+git merge --ff-only upstream/main
 
-## "Wait, what are you selling me?"
+# 2. Bring upstream changes into live-flow and rebuild:
+git checkout live-flow
+git merge upstream/main   # or: git rebase upstream/main
+vp install
+vp run build:desktop
+```
 
-Nothing. We built T3 Code because we wanted the best possible development experience with agents. We were inspired by existing solutions like the Codex desktop app, Conductor, Claude Desktop and Cursor Glass, but none met our bar.
+---
 
-We wanted something performant, remote-ready, and truly open. If we ever go the wrong direction, we want you to have everything you need to fork the source code and build the tool that you want, under your own name and branding.
+## Upstream Attribution & License
 
-## Documentation
-
-- [Install and first run](./docs/user/install.md)
-- [Remote access from a phone or another machine](./docs/user/remote-access.md)
-- [Permission modes](./docs/user/permission-modes.md)
-- [Source control](./docs/user/source-control.md)
-- [Connect outside agents over MCP](./docs/user/outside-agents.md)
-- [FAQ](./docs/user/faq.md)
-
-[All docs](./docs/README.md) has the full list.
-
-## Contributing
-
-We have limited review capacity. Small, focused fixes are the most likely to be merged. Features need an approved discussion first.
-
-- Read [CONTRIBUTING.md](./CONTRIBUTING.md) before you report a bug or open a pull request.
-- Put feature requests in [Ideas](https://github.com/pingdotgg/t3code/discussions/categories/ideas).
-- Build from source with the [development runbook](./docs/operations/00_development.md#first-checkout). The [architecture overview](./docs/internals/01_architecture.md) explains how it works.
-- Get help in [Discord](https://discord.gg/jn4EGJjrvv).
-
-## License
-
-The source code in this repository is licensed under the [MIT License](./LICENSE).
-
-## Trademarks and forks
-
-The MIT license applies **only to the source code**. It does not grant any rights to T3 Tools, Inc.'s trademarks, branding, or trade dress, including the **T3 Code** name, wordmark, logos, and application icons.
-
-If you fork, redistribute, or build on T3 Code's source code:
-
-- **Use your own branding.** Replace the T3 Code name, wordmark, logos, and application icons in any public fork, redistributed build, website, package, or app store listing.
-- **Be explicitly clear that your project is unofficial.** Do not use the T3 Code name, wordmark, logo, or branding in your own projects without making it unmistakably clear that your project is unofficial and not affiliated with or endorsed by T3 Tools, Inc.
-
-Using our name, wordmark, logo, or branding in a way that suggests official status or affiliation is trademark infringement and unlawful. **Any project indicating or implying that it is an official version of T3 Code when it is not will be pursued to the full extent of the law.**
-
-See [TRADEMARK.md](./TRADEMARK.md) for the full trademark and branding policy.
+- **Upstream project:** [`pingdotgg/t3code`](https://github.com/pingdotgg/t3code)
+- **Base upstream revision:** `v0.1.13` (`bc0f04da`)
+- **Upstream docs:** [Architecture overview](./docs/internals/01_architecture.md), [Development runbook](./docs/operations/00_development.md)
+- **License:** MIT License — see [LICENSE](./LICENSE)
+- **Trademark policy:** See [TRADEMARK.md](./TRADEMARK.md)

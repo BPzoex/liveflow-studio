@@ -4,6 +4,7 @@ import {
   SquareMenuIcon,
   Maximize2Icon,
   Minimize2Icon,
+  WorkflowIcon,
 } from "lucide-react";
 import { useGT } from "gt-react";
 import { memo, type ReactNode, useLayoutEffect, useRef } from "react";
@@ -22,10 +23,13 @@ const THREAD_PANEL_HEADER_INSET_PX = 12;
 export interface PanelLayoutControlsProps {
   showThreadPanelControl?: boolean;
   showTerminalControl?: boolean;
+  showLiveFlowControl?: boolean;
   showRightPanelControl?: boolean;
   terminalAvailable: boolean;
   terminalOpen: boolean;
   terminalShortcutLabel: string | null;
+  liveFlowAvailable?: boolean;
+  liveFlowOpen?: boolean;
   threadPanelOpen: boolean;
   threadPanelPresentation: ThreadPanelPresentation;
   threadPanelPopoverHandle?: ReturnType<typeof PopoverCreateHandle>;
@@ -35,6 +39,7 @@ export interface PanelLayoutControlsProps {
   rightPanelShortcutLabel: string | null;
   rightPanelUnavailableLabel?: string;
   onToggleTerminal: () => void;
+  onToggleLiveFlow?: () => void;
   onToggleThreadPanel: () => void;
   onToggleRightPanel: () => void;
 }
@@ -42,10 +47,13 @@ export interface PanelLayoutControlsProps {
 export const PanelLayoutControls = memo(function PanelLayoutControls({
   showThreadPanelControl = true,
   showTerminalControl = true,
+  showLiveFlowControl = false,
   showRightPanelControl = true,
   terminalAvailable,
   terminalOpen,
   terminalShortcutLabel,
+  liveFlowAvailable = true,
+  liveFlowOpen = false,
   threadPanelOpen,
   threadPanelPresentation,
   threadPanelPopoverHandle,
@@ -55,6 +63,7 @@ export const PanelLayoutControls = memo(function PanelLayoutControls({
   rightPanelShortcutLabel,
   rightPanelUnavailableLabel,
   onToggleTerminal,
+  onToggleLiveFlow,
   onToggleThreadPanel,
   onToggleRightPanel,
 }: PanelLayoutControlsProps) {
@@ -117,6 +126,26 @@ export const PanelLayoutControls = memo(function PanelLayoutControls({
             disabled={!terminalAvailable}
           >
             <PanelBottomIcon className="size-4" />
+          </Toggle>
+        </SharedTooltipTrigger>
+      ) : null}
+      {showLiveFlowControl && onToggleLiveFlow ? (
+        <SharedTooltipTrigger
+          render={<span className="flex shrink-0" />}
+          label={gt("Toggle Live Flow")}
+          side="bottom"
+        >
+          <Toggle
+            className="shrink-0 [-webkit-app-region:no-drag]"
+            pressed={liveFlowOpen}
+            onPressedChange={onToggleLiveFlow}
+            aria-label={gt("Toggle Live Flow")}
+            data-live-flow-toggle
+            variant="ghost"
+            size="sm"
+            disabled={!liveFlowAvailable}
+          >
+            <WorkflowIcon className="size-4" />
           </Toggle>
         </SharedTooltipTrigger>
       ) : null}
@@ -190,7 +219,12 @@ export function ThreadPanelHeaderControl(props: PanelLayoutControlsProps) {
       )}
       data-workspace-titlebar-controls
     >
-      <PanelLayoutControls {...props} showTerminalControl={false} showRightPanelControl={false} />
+      <PanelLayoutControls
+        {...props}
+        showTerminalControl={false}
+        showLiveFlowControl={false}
+        showRightPanelControl={false}
+      />
     </div>
   );
 }

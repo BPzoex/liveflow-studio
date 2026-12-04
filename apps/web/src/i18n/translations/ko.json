@@ -12951,5 +12951,378 @@
       "v": "v"
     },
     "개 더 보기"
-  ]
+  ],
+  "a12639674adf7a87": "Live Flow is only available from a thread.",
+  "9f86efd2ed18711a": "Live Flow",
+  "5a15c56da0b1d8e7": "Watch live multi-agent orchestration and delegated tasks.",
+  "7224f63551de281e": "Toggle Live Flow",
+  "d366a119e33dd01f": "Fit diagram",
+  "14e1ce9fcbe97490": "Inactive",
+  "622a159ad0eabdcb": "Running",
+  "ee2e4562ff3c6874": "Waiting",
+  "1b7c524fccf06537": "Needs you",
+  "1168d0b54232a485": "Failed",
+  "22dc94ebcd35707e": "Earlier run · Failed",
+  "be2eeb4e088a4f7f": "Earlier run",
+  "833fefbeafa44eb5": "Active in run",
+  "351a1cf0baf40e72": "1 tool",
+  "56428a44013b8335": [
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " tools"
+  ],
+  "7218939eee9071e2": [
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " skills"
+  ],
+  "00c04f4aa21a42a2": "No agent flows in this workspace yet",
+  "444c9dd5dbfc182c": "Start a prompt or delegate work to see orchestrators and subagents flow live.",
+  "3a03870ecb416119": "Preview with Demo",
+  "8cbadd9a27cab555": [
+    "Orchestrator · ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    }
+  ],
+  "2e96a6b4384fb03d": "Orchestrator",
+  "d864ab272325d0f4": [
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " · ",
+    {
+      "i": 2,
+      "k": "_gt_value_2",
+      "v": "v"
+    }
+  ],
+  "0d3482558791cc0a": [
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    "%"
+  ],
+  "ad61978887690165": "Searching codebase",
+  "15e6b9f20099166d": "Searched codebase",
+  "bb31477c33637bb6": "Reading workspace files",
+  "56a508f2b9cd4bcb": "Read workspace files",
+  "5f7f605f8bf3d140": "Checking git status",
+  "95954385ba7544a0": "Checked git status",
+  "515af5f628c09ce5": "Inspecting git diff",
+  "5a1785b6202aa763": "Inspected git diff",
+  "bfb4d6c0899ca814": "Running tests",
+  "b70205dbc8b32d20": "Ran tests",
+  "a957da2f04f29a2e": "Running linter",
+  "d168bbb960bd6380": "Ran linter",
+  "4938df95004b920d": "Building project",
+  "825a4ac40dc860b3": "Built project",
+  "d81056c728808fec": "Running: {cmd}",
+  "e8f00ada3bc57808": "Ran: {cmd}",
+  "4cd49a17ec392f97": "Neon",
+  "6a627a126134cca3": "Gemini",
+  "68ba2930487c14f0": "Extra high",
+  "31e4cd294be7530f": "High",
+  "b2ac3183408cf717": "Medium",
+  "af3d81238e8baedd": "Low",
+  "de306e8708f64c7f": "Minimal",
+  "5f5e12e06f054efb": "Ultra",
+  "ab6d821be1403f21": "Waiting for user input",
+  "6a059310ddac2ceb": "Waiting on delegated task",
+  "5fdad512e715511a": "Working on turn",
+  "2b129334a31c414b": "Loading skill: {name}",
+  "578ec5cc3a534a86": "Used skill: {name}",
+  "a727d36ba2812e96": "Reading skill: {name}",
+  "2a11de1729edcb1c": "Read skill: {name}",
+  "e2e2c6d07b59dccb": "Reading {fileName}",
+  "72c3fd5e549293ba": "Read {fileName}",
+  "7cbc96b35a69c3e4": "Reading file",
+  "7a1483c216c97b76": "{action} {target}",
+  "eb466cd81321b25a": "Calling {tool}",
+  "60d9ae34dc27abc7": "Called {tool}",
+  "1a54dea069ab6edb": "Editing {fileName}",
+  "2f3ca021fbc2879f": "Edited {fileName}",
+  "97c7c2c2cf6e91e5": "Editing file",
+  "461613393e4d1b2c": "Edited file",
+  "cc12ae11239f2e16": "Delegating task",
+  "100798bec1679fc3": "Delegated task",
+  "69dcc85af3063c07": "Searching",
+  "24ffc78a618fb341": "Searched",
+  "ecc0fc90d5dc77b5": "Updating plan",
+  "ff74baa9c60e7940": "Updated plan",
+  "8ec59fd30af769d1": "Using {tool}",
+  "afe3811384044b4e": "Used {tool}",
+  "94a99b345de3057c": "Approve: {prompt}",
+  "cff84ea88171b008": "Waiting for your answer",
+  "cbfab84097a2d2dc": "Worker",
+  "7708446023ad8473": "Assigning: {title}",
+  "9d5edb9f65e124c5": "Assigned: {title}",
+  "bcf648c9b9f75408": "Searching: {pattern}",
+  "6ab9bbd14141d312": "Searching files",
+  "45b83ec97c0b6810": "Web: {pattern}",
+  "927cbdb4733f14d0": "Searching web",
+  "6119109143342a63": "Executing plan",
+  "2f670e0509223832": "Plan {done}/{total}",
+  "b904fcc4a81298b3": "Handoff to {provider}",
+  "19716fdaca23d08e": "Thinking…",
+  "89566bdbb9bd64ab": "Responding…",
+  "645633df3fb6c14d": "Output available in thread",
+  "bf1733902feac03d": "exit {code}",
+  "50bdff455866849e": "Running subagent",
+  "4b1286105d327d2e": "Subagent failed",
+  "9b67c11b3f6908a9": "Subagent task",
+  "6cbb226155c856d0": "Agent {index}",
+  "5d6540625f71db8c": "Waiting on {title}",
+  "6ad3e938e4e498ae": "Waiting on {count} workers",
+  "e17501d266b34ed4": "Delegated",
+  "9f52ea3133da8ea4": "Task",
+  "f7106c69efdcccc4": "Returning",
+  "37f9ff436def6989": "Result",
+  "6b26e0d70f47917c": "Message",
+  "1a6bd6d014ed8e19": "Delegated task to {target}",
+  "e7514b3006a972f6": "Reported failure to {target}",
+  "bb9ecc5171c977b4": "Returned result to {target}",
+  "4ee8ca87fcd6143a": "Sent message to {target}",
+  "b956308025caccbe": "All Repos",
+  "5bd084246e126f79": "All active ({count})",
+  "5d1cf895100b2274": "No flow",
+  "a2888bc07a5c4639": "Filter by repository",
+  "7ee9ac2ea82e6a50": "Select workflow",
+  "4725bf6907f65f2c": "Live Flow view mode",
+  "61fe812295758329": "Close drawer",
+  "36a410dfbf4dda56": "MCP",
+  "698cfe3475b344f7": "Shell",
+  "6e2a3b00b17ba109": "Live Flow",
+  "304d222d744f845e": "All Repos",
+  "0f8d27fe2e8cf449": [
+    "All active (",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    ")"
+  ],
+  "0a1cf009301d54d3": [
+    "(",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " agents)"
+  ],
+  "beeddf3f152f0ddf": "Flow",
+  "82f70a50364b9d1d": "Timeline",
+  "7f28e745c1975007": [
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " needs you"
+  ],
+  "0c60e4d663e91c08": [
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " running"
+  ],
+  "29c4148e91dc8e83": [
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " active models: ",
+    {
+      "i": 2,
+      "k": "_gt_value_2",
+      "v": "v"
+    }
+  ],
+  "b33f059aa744ccc9": [
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " live"
+  ],
+  "993763ebd49aeedb": [
+    "Show inactive (",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    ")"
+  ],
+  "2c15407d7e1285ca": "Inactive hidden",
+  "2964a1efdd2f5cb3": [
+    "Hide inactive (",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    ")"
+  ],
+  "84847411d9d45523": "Hide inactive",
+  "1de519290fc4d067": "Inactive agents from earlier runs are hidden. Click to show them.",
+  "59fef33a83db70a2": "Hide inactive agents from earlier runs.",
+  "591038bdbc97df62": "Demo",
+  "051acc34eaf9d1df": "Activity",
+  "066217798e6896ad": "Agent",
+  "f52413d87160e418": [
+    "Tools (",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    ")"
+  ],
+  "0c0a98262289d5fd": [
+    "Activity (",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    ")"
+  ],
+  "9e19bba9ff6417fe": [
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " ·",
+    " ",
+    {
+      "i": 2,
+      "k": "_gt_value_2",
+      "v": "v"
+    },
+    " ·",
+    " ",
+    {
+      "i": 3,
+      "k": "_gt_value_3",
+      "v": "v"
+    }
+  ],
+  "77638b55df17c16d": [
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " ·",
+    " ",
+    {
+      "i": 2,
+      "k": "_gt_value_2",
+      "v": "v"
+    }
+  ],
+  "6b7d91e89aafa124": "Open Thread",
+  "635a9ae2988981d8": "Not active in latest run",
+  "69d64c48329e294c": "Earlier run · Done",
+  "679c0db508c5e4df": "Active in latest run",
+  "b47d71bb5da80cb8": "Current Step",
+  "fd7ec0819b7570e9": "Task",
+  "0b5da43b5a664624": "Result",
+  "4ebad3a0708124a9": "Skills",
+  "563362e123d65250": [
+    "×",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    }
+  ],
+  "68f95ef1caf17e77": "Communications",
+  "858b2ac923cc5a83": [
+    "Tool calls (",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    ")"
+  ],
+  "9b4507a7ed9af592": [
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " ",
+    {
+      "i": 2,
+      "k": "_gt_value_2",
+      "v": "v"
+    }
+  ],
+  "a816260f42bdf63c": "Inspect all in Tools",
+  "4223fefe8cb9e61f": "Recent Steps",
+  "959d82b1fb5becb6": "No recent events recorded.",
+  "1fdfe235bf45552f": "No agent timeline entries yet",
+  "1fd786eba4948ed2": "Parallel tasks and subagent runs appear here as horizontal swimlanes.",
+  "4c4e462bcd6e942a": "Skill tool",
+  "6bde79288d332527": "SKILL.md",
+  "4d7ffb5b1016d078": "Filter tool calls",
+  "8ccb9821829a0edf": "No tool calls or skills recorded yet.",
+  "889fc01e911ec810": [
+    "Scope: ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    }
+  ],
+  "0f5d83503391d712": "Skills used",
+  "aa3c0b5745366e9d": [
+    "All (",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    ")"
+  ],
+  "379f7b7090f0693c": [
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " (",
+    {
+      "i": 2,
+      "k": "_gt_value_2",
+      "v": "v"
+    },
+    ")"
+  ],
+  "85c7b0f75462bbcf": "No matching calls in this filter.",
+  "6bc7d41e095831d3": "Show all",
+  "25971e402fcc1858": "Input",
+  "dcdd052a4b37a041": "Output"
 }

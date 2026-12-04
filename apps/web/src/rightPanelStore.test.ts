@@ -1393,4 +1393,45 @@ describe("rightPanelStore", () => {
     expect(surfaceIds()).toEqual(["browser:tab-a", "terminal:term-1", "diff", "browser:tab-b"]);
     expect(store.getUserActionRevision(refA)).toBe(revision);
   });
+
+  it("opens, toggles, persists, and reopens the live-flow singleton surface", async () => {
+    const store = useRightPanelStore.getState();
+    store.open(refA, "live-flow");
+    expect(
+      selectThreadRightPanelState(useRightPanelStore.getState().byThreadKey, refA),
+    ).toMatchObject({
+      isOpen: true,
+      activeSurfaceId: "live-flow",
+      surfaces: [{ id: "live-flow", kind: "live-flow" }],
+    });
+
+    await reloadRightPanelStore();
+    expect(selectActiveRightPanel(useRightPanelStore.getState().byThreadKey, refA)).toBe(
+      "live-flow",
+    );
+
+    useRightPanelStore.getState().toggle(refA, "live-flow");
+    expect(
+      selectThreadRightPanelState(useRightPanelStore.getState().byThreadKey, refA).isOpen,
+    ).toBe(false);
+
+    useRightPanelStore.getState().toggle(refA, "live-flow");
+    expect(
+      selectThreadRightPanelState(useRightPanelStore.getState().byThreadKey, refA).isOpen,
+    ).toBe(true);
+
+    useRightPanelStore.getState().closeSurface(refA, "live-flow");
+    const closedEntry = useClosedViewStore.getState().entries[0];
+    expect(closedEntry?.kind).toBe("panel-tab");
+    if (closedEntry?.kind === "panel-tab") {
+      expect(closedEntry.surface).toEqual({ id: "live-flow", kind: "live-flow" });
+      await reopenClosedView(closedEntry, {
+        openPreview: () => Promise.resolve({ _tag: "Failure" } as never),
+        workspaceAvailable: true,
+      });
+    }
+    expect(selectActiveRightPanel(useRightPanelStore.getState().byThreadKey, refA)).toBe(
+      "live-flow",
+    );
+  });
 });

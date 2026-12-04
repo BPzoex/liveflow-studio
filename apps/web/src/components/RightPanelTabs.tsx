@@ -55,6 +55,7 @@ import {
   TerminalSquare,
   Volume2Icon,
   VolumeOffIcon,
+  Workflow,
 } from "lucide-react";
 import {
   type KeyboardEvent as ReactKeyboardEvent,
@@ -160,6 +161,7 @@ export interface RightPanelTabsProps {
   onAddDevice: () => void;
   /** Absent where side chats are not offered. */
   onAddSideChat?: (() => void) | undefined;
+  onAddLiveFlow?: (() => void) | undefined;
   browserAvailable: boolean;
   terminalAvailable: boolean;
   diffAvailable: boolean;
@@ -168,6 +170,7 @@ export interface RightPanelTabsProps {
   pullRequestsAvailable: boolean;
   deviceAvailable: boolean;
   sideChatAvailable?: boolean;
+  liveFlowAvailable?: boolean;
   /** Overrides the default reason while side chats are available but cannot start. */
   sideChatDisabledReason?: string | null;
   pullRequestStatusSeeds?: Readonly<Record<string, PullRequestTabStatusSeed>>;
@@ -196,6 +199,7 @@ const SURFACE_DISABLED_REASONS = {
   pullRequest: msg("This thread's branch has no pull request yet."),
   pullRequests: msg("This thread has no linked items."),
   device: msg("Devices are only available from a thread."),
+  liveFlow: msg("Live Flow is only available from a thread."),
   sideChat: msg("Side chats start after the first message."),
 } as const;
 
@@ -221,6 +225,7 @@ const SURFACE_UNAVAILABLE_HINTS = {
   pullRequest: msg("No pull request on this branch yet."),
   pullRequests: msg("No linked items available."),
   device: msg("Available from a thread."),
+  liveFlow: msg("Available from a thread."),
   sideChat: msg("Available after the first message."),
 } as const;
 
@@ -341,6 +346,7 @@ function RightPanelEmptyState(props: {
   onAddDevice: () => void;
   /** Absent where side chats are not offered. */
   onAddSideChat?: (() => void) | undefined;
+  onAddLiveFlow?: (() => void) | undefined;
   browserAvailable: boolean;
   terminalAvailable: boolean;
   diffAvailable: boolean;
@@ -349,6 +355,7 @@ function RightPanelEmptyState(props: {
   pullRequestsAvailable: boolean;
   deviceAvailable: boolean;
   sideChatAvailable: boolean;
+  liveFlowAvailable?: boolean;
   sideChatDisabledReason: string | null;
 }) {
   const gt = useGT();
@@ -424,6 +431,19 @@ function RightPanelEmptyState(props: {
             disabledReason:
               props.sideChatDisabledReason ?? messages(SURFACE_UNAVAILABLE_HINTS.sideChat),
             onClick: props.onAddSideChat,
+          },
+        ]
+      : []),
+    ...(props.onAddLiveFlow
+      ? [
+          {
+            label: msg("Live Flow"),
+            description: msg("Watch live multi-agent orchestration and delegated tasks."),
+            icon: Workflow,
+            shortcut: "V",
+            available: props.liveFlowAvailable !== false,
+            disabledReason: messages(SURFACE_UNAVAILABLE_HINTS.liveFlow),
+            onClick: props.onAddLiveFlow,
           },
         ]
       : []),
@@ -598,6 +618,8 @@ function surfaceTitle(
   switch (surface.kind) {
     case "diff":
       return resolve(msg("Diff"));
+    case "live-flow":
+      return resolve(msg("Live Flow"));
     case "files":
       return resolve(msg("Files"));
     case "file":
@@ -691,6 +713,8 @@ function SurfaceIcon({
       return <PreviewFavicon capturedUrl={previewCapturedUrl} url={previewUrl} />;
     case "diff":
       return <FileDiff className="size-3 shrink-0" />;
+    case "live-flow":
+      return <Workflow className="size-3 shrink-0" />;
     case "files":
       return <Files className="size-3 shrink-0" />;
     case "file":
@@ -1226,6 +1250,18 @@ export function RightPanelTabs(props: RightPanelTabsProps) {
           },
         ]
       : []),
+    ...(props.onAddLiveFlow
+      ? [
+          {
+            label: msg("Live Flow"),
+            icon: Workflow,
+            shortcut: "V",
+            available: props.liveFlowAvailable !== false,
+            disabledReason: messages(SURFACE_DISABLED_REASONS.liveFlow),
+            onClick: props.onAddLiveFlow,
+          },
+        ]
+      : []),
   ] as const;
   const canAddSurface = addSurfaceActions.some((action) => action.available);
 
@@ -1688,6 +1724,7 @@ export function RightPanelTabs(props: RightPanelTabsProps) {
             onAddPullRequests={props.onAddPullRequests}
             onAddDevice={props.onAddDevice}
             onAddSideChat={props.onAddSideChat}
+            onAddLiveFlow={props.onAddLiveFlow}
             browserAvailable={props.browserAvailable}
             terminalAvailable={props.terminalAvailable}
             diffAvailable={props.diffAvailable}
@@ -1696,6 +1733,7 @@ export function RightPanelTabs(props: RightPanelTabsProps) {
             pullRequestsAvailable={props.pullRequestsAvailable}
             deviceAvailable={props.deviceAvailable}
             sideChatAvailable={props.sideChatAvailable === true}
+            liveFlowAvailable={props.liveFlowAvailable !== false}
             sideChatDisabledReason={props.sideChatDisabledReason ?? null}
           />
         ) : (

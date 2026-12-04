@@ -37,6 +37,9 @@ const DevicePanel = lazy(() =>
   import("../device/DevicePanel").then((module) => ({ default: module.DevicePanel })),
 );
 const FilePreviewPanel = lazy(() => import("../files/FilePreviewPanel"));
+const LiveFlowPanel = lazy(() =>
+  import("../liveFlow/LiveFlowPanel").then((module) => ({ default: module.LiveFlowPanel })),
+);
 
 type RightPanelTerminalProps = Omit<
   PersistentThreadTerminalPanelProps,
@@ -122,6 +125,16 @@ export function RightPanelSurfaceContent(props: {
             composerDraftTarget={props.composerDraftTarget}
             workspaceMutationId={props.workspaceRevision}
             visible={visible}
+          />
+        </Suspense>
+      );
+    case "live-flow":
+      return (
+        <Suspense fallback={null}>
+          <LiveFlowPanel
+            threadRef={threadRef}
+            projectId={props.files.projectId ?? null}
+            visible={visible && props.activeSurfaceId === surface.id}
           />
         </Suspense>
       );
